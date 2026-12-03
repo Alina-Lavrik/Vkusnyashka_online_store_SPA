@@ -1,6 +1,7 @@
 // Компонент регистрации/входа
 import { useState } from "react";
 import { getCurrentUser, getUsers, saveCurrentUser, saveUsers } from "../utils/users";
+import { useNavigate } from 'react-router-dom';
 
 const AuthPage = () => {
     const [isLogin, setIsLogin] = useState(true);
@@ -11,6 +12,7 @@ const AuthPage = () => {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
     const [currentUser, setCurrentUser] = useState(getCurrentUser());
+    const navigate = useNavigate();
     
     const handleSubmit = (error) => {
         error.preventDefault();
@@ -25,7 +27,7 @@ const AuthPage = () => {
                 setCurrentUser(user);
                 setSuccess('Вход выполнен учпешно!');
                 setTimeout(() => {
-                    window.location.href = '/';
+                    navigate('/');
                 }, 1000);
             } else {
                 setError('Неверный логин или пароль');
@@ -51,7 +53,7 @@ const AuthPage = () => {
             setCurrentUser(newUser);
             setSuccess('Регистрация успешна!');
             setTimeout(() => {
-                window.location.href = '/';
+                navigate('/');
             }, 1000);
         }
     };
@@ -59,7 +61,7 @@ const AuthPage = () => {
     const handleLogout = () => {
         saveCurrentUser(null);
         setCurrentUser(null);
-        window.location.href = '/';
+        navigate('/');
     };
 
     if (currentUser) {
@@ -126,8 +128,6 @@ const AuthPage = () => {
                 </div>
             </div>
         );    
-
-
 
 }
 
